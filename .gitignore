@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Next.js build output
+/.next/
+/out/
+
+# Java & Gradle / Maven build outputs
+/backend/target/
+/backend/build/
+/backend/.gradle/
+/backend/.mvn/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs and Environment files
+*.log
+.env
+.env*.local
+
+# OS and IDE temporary files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary directories
+tmp/
+temp/

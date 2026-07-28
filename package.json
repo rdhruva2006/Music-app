@@ -1,0 +1,19 @@
+{
+  "name": "music-catalog-insights-platform-e2e",
+  "version": "1.0.0",
+  "description": "E2E Testing Infrastructure for Music Catalog Insights Platform",
+  "main": "e2e/runner.js",
+  "scripts": {
+    "test": "node e2e/runner.js",
+    "test:e2e": "node e2e/runner.js",
+    "test:e2e:mock": "node e2e/runner.js --mock",
+    "test:e2e:live": "node e2e/runner.js --live",
+    "test:e2e:tier1": "node e2e/runner.js --tier=1",
+    "test:e2e:tier2": "node e2e/runner.js --tier=2",
+    "test:e2e:tier3": "node e2e/runner.js --tier=3",
+    "test:e2e:tier4": "node e2e/runner.js --tier=4"
+  },
+  "keywords": ["e2e", "testing", "music-catalog"],
+  "author": "",
+  "license": "ISC"
+}
