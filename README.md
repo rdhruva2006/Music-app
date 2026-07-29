@@ -1,5 +1,7 @@
 # Music Catalog Insights Platform
 
+🚀 **Live Demo:** [https://music-app-six-pi.vercel.app/](https://music-app-six-pi.vercel.app/)
+
 An end-to-end multi-tenant web application for searching music catalogs, managing personal song libraries, visualizing catalog metrics, and generating personalized AI music recommendations.
 
 ---
