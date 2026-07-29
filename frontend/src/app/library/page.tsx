@@ -118,33 +118,33 @@ export default function LibraryPage() {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      {/* Header (Spiderman Theme) */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-6 shadow-md">
         <div className="space-y-1">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-sky-500/10 rounded-xl border border-sky-500/20 text-sky-400">
+            <div className="p-2 bg-red-50 rounded-xl border border-red-200 text-red-600">
               <Library className="h-6 w-6" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-100">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               My Music Library
             </h1>
           </div>
-          <p className="text-slate-400 text-sm pl-11">
+          <p className="text-slate-500 text-sm pl-11">
             Manage your saved catalog, ratings, notes, and metrics.
           </p>
         </div>
 
         {/* Quick Summary Badge */}
-        <div className="flex items-center space-x-3 bg-slate-950/80 px-4 py-2.5 rounded-xl border border-slate-800 self-start md:self-auto">
+        <div className="flex items-center space-x-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 self-start md:self-auto">
           <div className="text-right">
-            <span className="text-xs text-slate-400 block font-medium">Total Library</span>
-            <span className="text-lg font-bold text-sky-400">{savedSongs.length} Songs</span>
+            <span className="text-xs text-slate-500 block font-medium">Total Library</span>
+            <span className="text-lg font-bold text-blue-600">{savedSongs.length} Songs</span>
           </div>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm font-medium">
+        <div className="p-4 bg-red-100 border border-red-200 text-red-700 rounded-xl text-sm font-medium">
           {error}
         </div>
       )}
@@ -160,7 +160,7 @@ export default function LibraryPage() {
       ) : (
         <div className="space-y-6">
           {/* Controls & Filter Bar */}
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
             {/* Search Filter */}
             <div className="relative w-full md:w-72">
               <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
@@ -169,43 +169,43 @@ export default function LibraryPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter by title or artist..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-10 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-all"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-10 pr-3 py-2 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-all"
               />
             </div>
 
             {/* Dropdown Filters */}
             <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-              <div className="flex items-center space-x-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg text-xs">
-                <Filter className="h-3.5 w-3.5 text-sky-400" />
-                <span className="text-slate-400 font-medium">Genre:</span>
+              <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg text-xs">
+                <Filter className="h-3.5 w-3.5 text-blue-600" />
+                <span className="text-slate-600 font-medium">Genre:</span>
                 <select
                   value={selectedGenre}
                   onChange={(e) => setSelectedGenre(e.target.value)}
-                  className="bg-transparent text-slate-200 focus:outline-none font-medium cursor-pointer"
+                  className="bg-transparent text-slate-900 focus:outline-none font-medium cursor-pointer"
                 >
-                  <option value="ALL" className="bg-slate-900 text-slate-200">All Genres</option>
+                  <option value="ALL" className="bg-white text-slate-900">All Genres</option>
                   {uniqueGenres.map((genre) => (
-                    <option key={genre} value={genre} className="bg-slate-900 text-slate-200">
+                    <option key={genre} value={genre} className="bg-white text-slate-900">
                       {genre}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div className="flex items-center space-x-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg text-xs">
+              <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg text-xs">
                 <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
-                <span className="text-slate-400 font-medium">Rating:</span>
+                <span className="text-slate-600 font-medium">Rating:</span>
                 <select
                   value={selectedRating}
                   onChange={(e) => setSelectedRating(e.target.value)}
-                  className="bg-transparent text-slate-200 focus:outline-none font-medium cursor-pointer"
+                  className="bg-transparent text-slate-900 focus:outline-none font-medium cursor-pointer"
                 >
-                  <option value="ALL" className="bg-slate-900 text-slate-200">All Ratings</option>
-                  <option value="5" className="bg-slate-900 text-slate-200">5 Stars</option>
-                  <option value="4" className="bg-slate-900 text-slate-200">4 Stars</option>
-                  <option value="3" className="bg-slate-900 text-slate-200">3 Stars</option>
-                  <option value="2" className="bg-slate-900 text-slate-200">2 Stars</option>
-                  <option value="1" className="bg-slate-900 text-slate-200">1 Star</option>
+                  <option value="ALL" className="bg-white text-slate-900">All Ratings</option>
+                  <option value="5" className="bg-white text-slate-900">5 Stars</option>
+                  <option value="4" className="bg-white text-slate-900">4 Stars</option>
+                  <option value="3" className="bg-white text-slate-900">3 Stars</option>
+                  <option value="2" className="bg-white text-slate-900">2 Stars</option>
+                  <option value="1" className="bg-white text-slate-900">1 Star</option>
                 </select>
               </div>
 
@@ -216,7 +216,7 @@ export default function LibraryPage() {
                     setSelectedRating('ALL');
                     setSearchTerm('');
                   }}
-                  className="text-xs text-slate-400 hover:text-slate-200 underline font-medium px-2"
+                  className="text-xs text-slate-500 hover:text-slate-800 underline font-medium px-2"
                 >
                   Reset Filters
                 </button>
@@ -225,10 +225,10 @@ export default function LibraryPage() {
           </div>
 
           {/* Results Summary */}
-          <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+          <div className="flex items-center justify-between text-xs text-slate-500 px-1">
             <span>
-              Showing <strong className="text-slate-200">{filteredSongs.length}</strong> of{' '}
-              <strong className="text-slate-200">{savedSongs.length}</strong> saved tracks
+              Showing <strong className="text-slate-900">{filteredSongs.length}</strong> of{' '}
+              <strong className="text-slate-900">{savedSongs.length}</strong> saved tracks
             </span>
           </div>
 
@@ -245,15 +245,15 @@ export default function LibraryPage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 bg-slate-900/30 border border-slate-800 rounded-xl">
-              <p className="text-slate-400 text-sm">No saved songs match your active filters.</p>
+            <div className="text-center py-12 bg-slate-50 border border-slate-200 rounded-xl">
+              <p className="text-slate-500 text-sm">No saved songs match your active filters.</p>
               <button
                 onClick={() => {
                   setSelectedGenre('ALL');
                   setSelectedRating('ALL');
                   setSearchTerm('');
                 }}
-                className="mt-3 text-xs bg-slate-800 hover:bg-slate-700 text-sky-400 px-4 py-2 rounded-lg font-medium transition-colors"
+                className="mt-3 text-xs bg-white hover:bg-slate-100 border border-slate-300 text-blue-600 px-4 py-2 rounded-lg font-medium transition-colors"
               >
                 Clear Filters
               </button>
@@ -272,33 +272,33 @@ export default function LibraryPage() {
 
       {/* Delete Confirmation Modal */}
       {deletingSong && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
-            <div className="flex items-center space-x-3 text-red-400">
-              <div className="p-2.5 bg-red-500/10 rounded-xl border border-red-500/20">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+            <div className="flex items-center space-x-3 text-red-600">
+              <div className="p-2.5 bg-red-50 rounded-xl border border-red-200">
                 <Trash2 className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-100">Remove Song</h3>
-                <p className="text-xs text-slate-400">Confirm deletion from library</p>
+                <h3 className="text-lg font-bold text-slate-900">Remove Song</h3>
+                <p className="text-xs text-slate-500">Confirm deletion from library</p>
               </div>
             </div>
 
-            <p className="text-sm text-slate-300">
-              Are you sure you want to remove <strong className="text-white font-semibold">{deletingSong.title}</strong> by {deletingSong.artistName} from your library?
+            <p className="text-sm text-slate-700">
+              Are you sure you want to remove <strong className="text-slate-900 font-semibold">{deletingSong.title}</strong> by {deletingSong.artistName} from your library?
             </p>
 
             <div className="flex items-center justify-end space-x-3 pt-2">
               <button
                 onClick={() => setDeletingSong(null)}
-                className="px-4 py-2 text-sm font-medium text-slate-400 hover:text-slate-200 bg-slate-800/60 hover:bg-slate-800 rounded-xl transition-colors"
+                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="flex items-center space-x-2 px-5 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-500 rounded-xl shadow-lg shadow-red-600/20 disabled:opacity-50 transition-all"
+                className="flex items-center space-x-2 px-5 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-lg shadow-red-600/20 disabled:opacity-50 transition-all"
               >
                 {isDeleting ? 'Removing...' : 'Delete Song'}
               </button>

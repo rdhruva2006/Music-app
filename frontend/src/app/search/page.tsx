@@ -1,18 +1,21 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/AuthContext';
 import { api, CatalogSong, SaveSongPayload, SavedSong } from '@/lib/api';
 import { SongCard } from '@/components/SongCard';
 import { SaveSongModal } from '@/components/SaveSongModal';
 import { Search, Music, Disc, Loader2, Sparkles } from 'lucide-react';
 
-export default function SearchPage() {
+function SearchContent() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  
+  const defaultQuery = searchParams.get('q') || 'never gonna give u up song by rick astley';
 
-  const [query, setQuery] = useState('Taylor Swift');
+  const [query, setQuery] = useState(defaultQuery);
   const [results, setResults] = useState<CatalogSong[]>([]);
   const [savedAppleIds, setSavedAppleIds] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(false);
@@ -43,9 +46,9 @@ export default function SearchPage() {
   useEffect(() => {
     if (isAuthenticated) {
       fetchSavedLibrary();
-      handleSearch('Taylor Swift');
+      handleSearch(defaultQuery);
     }
-  }, [isAuthenticated, fetchSavedLibrary]);
+  }, [isAuthenticated, fetchSavedLibrary, defaultQuery]);
 
   const handleSearch = async (searchTerm: string) => {
     if (!searchTerm.trim()) return;
@@ -83,17 +86,17 @@ export default function SearchPage() {
 
   return (
     <div className="space-y-8">
-      {/* Search Header Banner */}
-      <div className="bg-gradient-to-r from-sky-900/40 via-slate-900 to-indigo-900/40 border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6">
+      {/* Search Header Banner (Spiderman Theme: Red & Blue Gradient) */}
+      <div className="bg-gradient-to-r from-red-600 via-red-500 to-blue-600 border border-red-500 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6">
         <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-sky-500/10 border border-sky-500/20 text-sky-400 rounded-full text-xs font-semibold">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/20 border border-white/30 text-white rounded-full text-xs font-semibold">
             <Sparkles className="h-3.5 w-3.5" />
             <span>iTunes Global Catalog Search</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Explore Millions of Songs & Artists
           </h1>
-          <p className="text-slate-400 text-sm sm:text-base">
+          <p className="text-red-50 text-sm sm:text-base">
             Search live iTunes catalog, preview track details, and save your favorite tracks to your personal insights library.
           </p>
         </div>
@@ -107,13 +110,13 @@ export default function SearchPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by song title, artist, or album..."
-              className="w-full bg-slate-950/80 border border-slate-700/80 rounded-2xl pl-12 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 transition-all text-sm sm:text-base"
+              className="w-full bg-white border border-red-200 rounded-2xl pl-12 pr-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all text-sm sm:text-base"
             />
           </div>
           <button
             type="submit"
             disabled={isLoading}
-            className="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-lg shadow-sky-600/20 disabled:opacity-50 transition-all flex items-center space-x-2 text-sm sm:text-base"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-2xl shadow-lg shadow-blue-600/20 disabled:opacity-50 transition-all flex items-center space-x-2 text-sm sm:text-base"
           >
             {isLoading ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -126,7 +129,7 @@ export default function SearchPage() {
 
       {/* Error Message */}
       {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm font-medium">
+        <div className="p-4 bg-red-100 border border-red-200 text-red-700 rounded-xl text-sm font-medium">
           {error}
         </div>
       )}
@@ -134,12 +137,12 @@ export default function SearchPage() {
       {/* Results Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-100 flex items-center space-x-2">
-            <Disc className="h-5 w-5 text-sky-400" />
+          <h2 className="text-xl font-bold text-slate-900 flex items-center space-x-2">
+            <Disc className="h-5 w-5 text-red-600" />
             <span>Search Results</span>
           </h2>
           {!isLoading && results.length > 0 && (
-            <span className="text-xs text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800 font-medium">
+            <span className="text-xs text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 font-medium">
               Showing {results.length} songs
             </span>
           )}
@@ -149,11 +152,11 @@ export default function SearchPage() {
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <div key={i} className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4 animate-pulse">
-                <div className="aspect-square bg-slate-800 rounded-lg" />
-                <div className="h-4 bg-slate-800 rounded w-3/4" />
-                <div className="h-3 bg-slate-800 rounded w-1/2" />
-                <div className="h-8 bg-slate-800 rounded" />
+              <div key={i} className="bg-white border border-slate-200 rounded-xl p-4 space-y-4 animate-pulse shadow-sm">
+                <div className="aspect-square bg-slate-200 rounded-lg" />
+                <div className="h-4 bg-slate-200 rounded w-3/4" />
+                <div className="h-3 bg-slate-200 rounded w-1/2" />
+                <div className="h-8 bg-slate-200 rounded" />
               </div>
             ))}
           </div>
@@ -172,9 +175,9 @@ export default function SearchPage() {
             })}
           </div>
         ) : (
-          <div className="text-center py-16 bg-slate-900/40 border border-slate-800 rounded-2xl">
-            <Music className="h-12 w-12 text-slate-600 mx-auto mb-3" />
-            <h3 className="text-lg font-semibold text-slate-300">No songs found</h3>
+          <div className="text-center py-16 bg-white border border-slate-200 shadow-sm rounded-2xl">
+            <Music className="h-12 w-12 text-slate-400 mx-auto mb-3" />
+            <h3 className="text-lg font-semibold text-slate-800">No songs found</h3>
             <p className="text-sm text-slate-500 mt-1">Try searching for a different artist or song name.</p>
           </div>
         )}
@@ -188,5 +191,13 @@ export default function SearchPage() {
         onSave={handleSaveSong}
       />
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div className="flex justify-center p-8"><Loader2 className="h-8 w-8 text-blue-600 animate-spin" /></div>}>
+      <SearchContent />
+    </Suspense>
   );
 }

@@ -45,10 +45,10 @@ export const SongCard: React.FC<SongCardProps> = ({
   const userNotes = savedSong.userNotes || '';
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-lg hover:border-slate-700 transition-all flex flex-col justify-between group hover:shadow-sky-900/10">
+    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:border-blue-300 transition-all flex flex-col justify-between group hover:shadow-md">
       <div>
         {/* Artwork Header */}
-        <div className="relative aspect-square w-full bg-slate-800 overflow-hidden">
+        <div className="relative aspect-square w-full bg-slate-100 overflow-hidden">
           {song.artworkUrl && !imageError ? (
             <img
               src={song.artworkUrl.replace('100x100bb', '300x300bb')}
@@ -57,15 +57,15 @@ export const SongCard: React.FC<SongCardProps> = ({
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-slate-800 text-slate-500">
-              <Music className="h-16 w-16 mb-2 text-slate-600" />
+            <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400">
+              <Music className="h-16 w-16 mb-2 text-slate-300" />
               <span className="text-xs">No Cover</span>
             </div>
           )}
 
           {/* Genre Badge */}
           {song.genre && (
-            <span className="absolute top-3 right-3 bg-slate-950/80 backdrop-blur-md border border-slate-700/50 text-sky-400 text-xs font-semibold px-2.5 py-1 rounded-full shadow-md">
+            <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-md border border-red-200 text-blue-600 text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">
               {song.genre}
             </span>
           )}
@@ -73,15 +73,15 @@ export const SongCard: React.FC<SongCardProps> = ({
 
         {/* Content */}
         <div className="p-4 space-y-2">
-          <h3 className="font-bold text-slate-100 text-base line-clamp-1 group-hover:text-sky-300 transition-colors" title={song.title}>
+          <h3 className="font-bold text-slate-900 text-base line-clamp-1 group-hover:text-blue-600 transition-colors" title={song.title}>
             {song.title}
           </h3>
-          <p className="text-slate-400 text-sm font-medium line-clamp-1" title={song.artistName}>
+          <p className="text-slate-600 text-sm font-medium line-clamp-1" title={song.artistName}>
             {song.artistName}
           </p>
 
           {/* Metadata Bar */}
-          <div className="flex items-center space-x-4 text-xs text-slate-400 pt-1 border-t border-slate-800/80">
+          <div className="flex items-center space-x-4 text-xs text-slate-500 pt-1 border-t border-slate-200">
             {song.releaseDate && (
               <div className="flex items-center space-x-1">
                 <Calendar className="h-3.5 w-3.5 text-slate-500" />
@@ -98,7 +98,7 @@ export const SongCard: React.FC<SongCardProps> = ({
 
           {/* User Rating & Notes (If in Library) */}
           {'id' in song && (
-            <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
+            <div className="pt-2 border-t border-slate-200 space-y-1.5">
               <div className="flex items-center space-x-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
@@ -106,14 +106,14 @@ export const SongCard: React.FC<SongCardProps> = ({
                     className={`h-4 w-4 ${
                       star <= userRating
                         ? 'text-amber-400 fill-amber-400'
-                        : 'text-slate-700'
+                        : 'text-slate-200'
                     }`}
                   />
                 ))}
-                <span className="text-xs text-slate-400 ml-1 font-medium">{userRating}/5</span>
+                <span className="text-xs text-slate-500 ml-1 font-medium">{userRating}/5</span>
               </div>
               {userNotes && (
-                <p className="text-xs text-slate-300 italic bg-slate-950/60 p-2 rounded-lg border border-slate-800/50 line-clamp-2">
+                <p className="text-xs text-slate-700 italic bg-slate-50 p-2 rounded-lg border border-slate-200 line-clamp-2">
                   "{userNotes}"
                 </p>
               )}
@@ -129,16 +129,16 @@ export const SongCard: React.FC<SongCardProps> = ({
             {onEdit && (
               <button
                 onClick={() => onEdit(savedSong)}
-                className="flex-1 flex items-center justify-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 py-2 px-3 rounded-lg text-xs font-semibold border border-slate-700 transition-colors"
+                className="flex-1 flex items-center justify-center space-x-1.5 bg-white hover:bg-slate-50 text-slate-700 py-2 px-3 rounded-lg text-xs font-semibold border border-slate-300 transition-colors"
               >
-                <Edit3 className="h-3.5 w-3.5 text-sky-400" />
+                <Edit3 className="h-3.5 w-3.5 text-blue-600" />
                 <span>Edit</span>
               </button>
             )}
             {onDelete && (
               <button
                 onClick={() => onDelete(savedSong)}
-                className="flex items-center justify-center p-2 bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-400 rounded-lg text-xs border border-slate-700 hover:border-red-500/30 transition-colors"
+                className="flex items-center justify-center p-2 bg-white hover:bg-red-50 text-slate-400 hover:text-red-600 rounded-lg text-xs border border-slate-300 transition-colors"
                 title="Delete song"
               >
                 <Trash2 className="h-4 w-4" />
@@ -158,7 +158,7 @@ export const SongCard: React.FC<SongCardProps> = ({
             ) : (
               <button
                 onClick={() => onSave && onSave(song as CatalogSong)}
-                className="w-full flex items-center justify-center space-x-1.5 bg-sky-600 hover:bg-sky-500 text-white py-2 px-3 rounded-lg text-xs font-semibold shadow-md shadow-sky-600/20 transition-all hover:scale-[1.01]"
+                className="w-full flex items-center justify-center space-x-1.5 bg-blue-600 hover:bg-blue-700 text-white py-2 px-3 rounded-lg text-xs font-semibold shadow-md shadow-blue-600/20 transition-all hover:scale-[1.01]"
               >
                 <BookmarkPlus className="h-4 w-4" />
                 <span>Save to Library</span>

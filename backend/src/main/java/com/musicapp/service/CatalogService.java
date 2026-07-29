@@ -11,6 +11,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.util.Collections;
 import java.util.List;
@@ -50,7 +51,9 @@ public class CatalogService {
                         .toUri();
             }
 
-            ITunesSearchResult response = restTemplate.getForObject(uri, ITunesSearchResult.class);
+            String json = restTemplate.getForObject(uri, String.class);
+            ObjectMapper mapper = new ObjectMapper();
+            ITunesSearchResult response = mapper.readValue(json, ITunesSearchResult.class);
 
             if (response == null || response.getResults() == null) {
                 return Collections.emptyList();

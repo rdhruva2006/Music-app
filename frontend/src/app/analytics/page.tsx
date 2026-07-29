@@ -33,14 +33,14 @@ import {
 } from 'recharts';
 
 const COLORS = [
-  '#0ea5e9', // Sky
-  '#8b5cf6', // Violet
-  '#ec4899', // Pink
-  '#f59e0b', // Amber
-  '#10b981', // Emerald
-  '#6366f1', // Indigo
-  '#14b8a6', // Teal
-  '#f43f5e', // Rose
+  '#dc2626', // Red 600
+  '#2563eb', // Blue 600
+  '#ef4444', // Red 500
+  '#3b82f6', // Blue 500
+  '#f87171', // Red 400
+  '#60a5fa', // Blue 400
+  '#b91c1c', // Red 700
+  '#1d4ed8', // Blue 700
 ];
 
 export default function AnalyticsPage() {
@@ -177,22 +177,22 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-2">
-        <div className="flex items-center space-x-3 text-sky-400">
-          <div className="p-2 bg-sky-500/10 rounded-xl border border-sky-500/20">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-md space-y-2">
+        <div className="flex items-center space-x-3 text-red-600">
+          <div className="p-2 bg-red-50 rounded-xl border border-red-200">
             <BarChart3 className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-100">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Catalog Analytics Dashboard
           </h1>
         </div>
-        <p className="text-slate-400 text-sm pl-11">
+        <p className="text-slate-500 text-sm pl-11">
           Deep-dive visualizations of your saved music catalog genres, release timeline, rating metrics, and track durations.
         </p>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm font-medium">
+        <div className="p-4 bg-red-100 border border-red-200 text-red-700 rounded-xl text-sm font-medium">
           {error}
         </div>
       )}
@@ -209,44 +209,44 @@ export default function AnalyticsPage() {
         <div className="space-y-8">
           {/* Summary Stat Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg flex items-center justify-between">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex items-center justify-between">
               <div>
-                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Total Tracks</span>
-                <h3 className="text-2xl font-extrabold text-slate-100 mt-1">{stats.totalSongs}</h3>
+                <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Total Tracks</span>
+                <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{stats.totalSongs}</h3>
               </div>
-              <div className="p-3 bg-sky-500/10 rounded-xl border border-sky-500/20 text-sky-400">
+              <div className="p-3 bg-red-50 rounded-xl border border-red-200 text-red-600">
                 <Music className="h-6 w-6" />
               </div>
             </div>
 
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg flex items-center justify-between">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex items-center justify-between">
               <div>
-                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Avg User Rating</span>
-                <h3 className="text-2xl font-extrabold text-amber-400 mt-1">{stats.avgRating} / 5.0</h3>
+                <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Avg User Rating</span>
+                <h3 className="text-2xl font-extrabold text-amber-500 mt-1">{stats.avgRating} / 5.0</h3>
               </div>
-              <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/20 text-amber-400">
-                <Star className="h-6 w-6 fill-amber-400/20" />
+              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-500">
+                <Star className="h-6 w-6 fill-amber-500/20" />
               </div>
             </div>
 
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg flex items-center justify-between">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex items-center justify-between">
               <div>
-                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Top Genre</span>
-                <h3 className="text-xl font-extrabold text-slate-100 mt-1 truncate max-w-[130px]" title={stats.topGenre}>
+                <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Top Genre</span>
+                <h3 className="text-xl font-extrabold text-slate-900 mt-1 truncate max-w-[130px]" title={stats.topGenre}>
                   {stats.topGenre}
                 </h3>
               </div>
-              <div className="p-3 bg-purple-500/10 rounded-xl border border-purple-500/20 text-purple-400">
+              <div className="p-3 bg-blue-50 rounded-xl border border-blue-200 text-blue-600">
                 <PieIcon className="h-6 w-6" />
               </div>
             </div>
 
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg flex items-center justify-between">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex items-center justify-between">
               <div>
-                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Library Runtime</span>
-                <h3 className="text-xl font-extrabold text-emerald-400 mt-1">{stats.durationFormatted}</h3>
+                <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Library Runtime</span>
+                <h3 className="text-xl font-extrabold text-emerald-500 mt-1">{stats.durationFormatted}</h3>
               </div>
-              <div className="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20 text-emerald-400">
+              <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-500">
                 <Clock className="h-6 w-6" />
               </div>
             </div>
@@ -255,13 +255,13 @@ export default function AnalyticsPage() {
           {/* Grid of 4 Charts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Chart 1: Genre Distribution */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                <h3 className="font-bold text-slate-100 flex items-center space-x-2">
-                  <PieIcon className="h-5 w-5 text-sky-400" />
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-bold text-slate-900 flex items-center space-x-2">
+                  <PieIcon className="h-5 w-5 text-red-600" />
                   <span>1. Genre Distribution</span>
                 </h3>
-                <span className="text-xs text-slate-400">Donut Chart</span>
+                <span className="text-xs text-slate-500">Donut Chart</span>
               </div>
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -281,8 +281,8 @@ export default function AnalyticsPage() {
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '0.75rem', color: '#f8fafc' }}
-                      itemStyle={{ color: '#38bdf8' }}
+                      contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '0.75rem', color: '#0f172a' }}
+                      itemStyle={{ color: '#dc2626' }}
                     />
                     <Legend verticalAlign="bottom" height={36} iconType="circle" />
                   </PieChart>
@@ -291,79 +291,79 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Chart 2: Release Year Breakdown */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                <h3 className="font-bold text-slate-100 flex items-center space-x-2">
-                  <Calendar className="h-5 w-5 text-purple-400" />
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-bold text-slate-900 flex items-center space-x-2">
+                  <Calendar className="h-5 w-5 text-blue-600" />
                   <span>2. Release Year Breakdown</span>
                 </h3>
-                <span className="text-xs text-slate-400">Bar Chart</span>
+                <span className="text-xs text-slate-500">Bar Chart</span>
               </div>
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stats.releaseYearData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                    <XAxis dataKey="year" stroke="#94a3b8" fontSize={12} />
-                    <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="year" stroke="#64748b" fontSize={12} />
+                    <YAxis stroke="#64748b" fontSize={12} allowDecimals={false} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '0.75rem', color: '#f8fafc' }}
+                      contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '0.75rem', color: '#0f172a' }}
                     />
-                    <Bar dataKey="count" name="Songs Released" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" name="Songs Released" fill="#2563eb" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
             {/* Chart 3: User Rating Breakdown */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                <h3 className="font-bold text-slate-100 flex items-center space-x-2">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-bold text-slate-900 flex items-center space-x-2">
                   <Star className="h-5 w-5 text-amber-400 fill-amber-400/20" />
                   <span>3. User Rating Breakdown</span>
                 </h3>
-                <span className="text-xs text-slate-400">Histogram</span>
+                <span className="text-xs text-slate-500">Histogram</span>
               </div>
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stats.ratingData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                    <XAxis dataKey="rating" stroke="#94a3b8" fontSize={12} />
-                    <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="rating" stroke="#64748b" fontSize={12} />
+                    <YAxis stroke="#64748b" fontSize={12} allowDecimals={false} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '0.75rem', color: '#f8fafc' }}
+                      contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '0.75rem', color: '#0f172a' }}
                     />
-                    <Bar dataKey="count" name="Songs" fill="#f59e0b" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" name="Songs" fill="#dc2626" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
             {/* Chart 4: Average Song Duration by Genre */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                <h3 className="font-bold text-slate-100 flex items-center space-x-2">
-                  <Clock className="h-5 w-5 text-emerald-400" />
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 className="font-bold text-slate-900 flex items-center space-x-2">
+                  <Clock className="h-5 w-5 text-blue-600" />
                   <span>4. Avg Duration by Genre (Mins)</span>
                 </h3>
-                <span className="text-xs text-slate-400">Line Metric Chart</span>
+                <span className="text-xs text-slate-500">Line Metric Chart</span>
               </div>
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={stats.genreDurationData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                    <XAxis dataKey="genre" stroke="#94a3b8" fontSize={12} />
-                    <YAxis stroke="#94a3b8" fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="genre" stroke="#64748b" fontSize={12} />
+                    <YAxis stroke="#64748b" fontSize={12} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '0.75rem', color: '#f8fafc' }}
+                      contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '0.75rem', color: '#0f172a' }}
                       formatter={(val: any) => [`${val} mins`, 'Avg Duration']}
                     />
                     <Line
                       type="monotone"
                       dataKey="avgMinutes"
                       name="Avg Duration (mins)"
-                      stroke="#10b981"
+                      stroke="#2563eb"
                       strokeWidth={3}
-                      dot={{ r: 6, fill: '#10b981' }}
+                      dot={{ r: 6, fill: '#2563eb' }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
